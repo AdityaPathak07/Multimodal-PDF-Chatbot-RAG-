@@ -45,7 +45,7 @@ flowchart TD
 
 ```
 .
-├── main_streamlit.py     # Streamlit app
+├── main.py     # Streamlit app
 ├── requirements.txt
 ├── .gitignore
 ├── README.md
@@ -98,7 +98,7 @@ PINECONE_API_KEY=your_pinecone_key
 ### 5. Run the app
 
 ```bash
-streamlit run main_streamlit.py
+streamlit run main.py
 ```
 
 Open the URL shown in the terminal (usually http://localhost:8501).
@@ -115,7 +115,7 @@ Open the URL shown in the terminal (usually http://localhost:8501).
 
 ## Configuration
 
-These values are set at the top of `main_streamlit.py`:
+These values are set at the top of `main.py`:
 
 | Setting | Default | Notes |
 |---|---|---|
