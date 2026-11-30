@@ -1,0 +1,21 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+.streamlit
+
+# Generated data
+extracted_images/
+novacore_extracted_images/
+uploaded_document.pdf
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.venv-py312
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
