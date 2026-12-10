@@ -1,0 +1,960 @@
+{
+  "summary": {
+    "num_questions": 25,
+    "num_pdfs": 4,
+    "dense_top3_hit_rate_pct": 96.0,
+    "hybrid_top3_hit_rate_pct": 100.0,
+    "dense_top3_hits": 24,
+    "hybrid_top3_hits": 25,
+    "dense_top1_hit_rate_pct": 80.0,
+    "hybrid_top1_hit_rate_pct": 88.0,
+    "dense_mrr_at_3": 0.873,
+    "hybrid_mrr_at_3": 0.933,
+    "avg_dense_latency_s": 0.39,
+    "avg_hybrid_latency_s": 0.5,
+    "grounded_count": 23,
+    "grounded_rate_pct": 92.0,
+    "correct_count": 25,
+    "correct_rate_pct": 100.0,
+    "generator_model": "openai/gpt-oss-20b",
+    "judge_model": "openai/gpt-oss-120b",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "results": [
+    {
+      "id": "q01",
+      "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+      "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+      "modality_target": "visual",
+      "question": "What is the square-meter area and ISO certification of the Penang assembly plant?",
+      "expected_pages": [
+        1
+      ],
+      "reference_answer": "18,000 m² and ISO 9001 certified.",
+      "dense_top3_pages": [
+        1,
+        8,
+        6
+      ],
+      "hybrid_top3_pages": [
+        1,
+        6,
+        8
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        1,
+        6,
+        8,
+        6,
+        2
+      ],
+      "answer": "The Penang Smart Assembly Facility covers **18,000 m²** and is **ISO 9001 certified**【Page 1】.",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "Both the area and ISO certification stated in the model answer are directly supported by the retrieved context and match the reference answer."
+    },
+    {
+      "id": "q02",
+      "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+      "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+      "modality_target": "visual",
+      "question": "What were the lowest and highest quarterly revenue figures between Q1 2025 and Q4 2026?",
+      "expected_pages": [
+        3
+      ],
+      "reference_answer": "Lowest in Q1 2025 (~$22 million) and highest in Q4 2026 (~$37.5 million).",
+      "dense_top3_pages": [
+        3,
+        4,
+        4
+      ],
+      "hybrid_top3_pages": [
+        3,
+        4,
+        3
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        3,
+        4,
+        3,
+        7,
+        4
+      ],
+      "answer": "The quarterly revenue trend chart (Page 3, visual) shows:\n\n- **Lowest quarterly revenue:** about **$22 million** in **Q1 2025**.  \n- **Highest quarterly revenue:** about **$37.5 million** in **Q4 2026**.",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer's figures and quarters match the values explicitly described in the retrieved context and reference answer."
+    },
+    {
+      "id": "q03",
+      "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+      "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+      "modality_target": "table",
+      "question": "Which region had the highest customer satisfaction score in 2026?",
+      "expected_pages": [
+        4
+      ],
+      "reference_answer": "Asia Pacific achieved the highest customer satisfaction score at 4.8/5.",
+      "dense_top3_pages": [
+        4,
+        2,
+        4
+      ],
+      "hybrid_top3_pages": [
+        4,
+        4,
+        4
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        4,
+        4,
+        4,
+        2,
+        7
+      ],
+      "answer": "The region with the highest customer satisfaction score in 2026 was **Asia Pacific**, with a CSAT of **4.8/5** (see the table on page 4).",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model correctly states Asia Pacific had the highest CSAT (4.8/5), which is directly supported by the table and text in the retrieved context."
+    },
+    {
+      "id": "q04",
+      "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+      "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+      "modality_target": "table",
+      "question": "What was the 2026 shipment volume and selling price of CoreSense Mini?",
+      "expected_pages": [
+        5
+      ],
+      "reference_answer": "31,500 units at an average selling price of $740.",
+      "dense_top3_pages": [
+        5,
+        5,
+        3
+      ],
+      "hybrid_top3_pages": [
+        5,
+        5,
+        3
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        5,
+        5,
+        3,
+        3,
+        5
+      ],
+      "answer": "The 2026 shipment volume for CoreSense Mini was **31,500 units**, and its average selling price was **$740** (see the product table on Page 5).",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "Model answer correctly states the shipment volume (31,500 units) and selling price ($740) for CoreSense Mini, directly supported by the product table in the retrieved context."
+    },
+    {
+      "id": "q05",
+      "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+      "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+      "modality_target": "visual",
+      "question": "What tests are required at the Quality Lab?",
+      "expected_pages": [
+        6
+      ],
+      "reference_answer": "Every production batch must pass thermal, network, and firmware tests at the Quality Lab in Singapore.",
+      "dense_top3_pages": [
+        7,
+        6,
+        9
+      ],
+      "hybrid_top3_pages": [
+        6,
+        6,
+        9
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": false,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        6,
+        6,
+        9,
+        7,
+        9
+      ],
+      "answer": "The Quality Lab in Singapore requires that every production batch pass **thermal, network, and firmware tests** before the goods are exported. (Page 6)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "Model answer restates the thermal, network, and firmware tests required at the Quality Lab, all directly supported by the retrieved context."
+    },
+    {
+      "id": "q06",
+      "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+      "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+      "modality_target": "table",
+      "question": "What is the 2027 target for production scrap rate?",
+      "expected_pages": [
+        8
+      ],
+      "reference_answer": "Below 2.5% (<2.5%).",
+      "dense_top3_pages": [
+        8,
+        2,
+        8
+      ],
+      "hybrid_top3_pages": [
+        8,
+        8,
+        2
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        8,
+        8,
+        2,
+        9,
+        7
+      ],
+      "answer": "The 2027 target for production scrap rate is **< 2.5 %** (see the sustainability metrics table on Page 8).",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer states the 2027 target is < 2.5 %, which is directly supported by the table on Page 8 and matches the reference answer."
+    },
+    {
+      "id": "q07",
+      "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+      "namespace": "report-e81b5a4855adda8cc5e46db0",
+      "modality_target": "table",
+      "question": "Which closed-source Go coding CLI replaced Gemini CLI in May 2026?",
+      "expected_pages": [
+        9
+      ],
+      "reference_answer": "Antigravity CLI by Google.",
+      "dense_top3_pages": [
+        9,
+        9,
+        8
+      ],
+      "hybrid_top3_pages": [
+        9,
+        9,
+        8
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        9,
+        9,
+        8,
+        79,
+        1
+      ],
+      "answer": "The closed‑source Go coding CLI that replaced Gemini CLI in May 2026 is **Antigravity CLI**【Page 9】.",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The retrieved context explicitly states Antigravity CLI was announced in May 2026 as Gemini CLI's successor and is a closed‑source Go binary, matching the model answer."
+    },
+    {
+      "id": "q08",
+      "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+      "namespace": "report-e81b5a4855adda8cc5e46db0",
+      "modality_target": "text",
+      "question": "What does FuturesOrdered do?",
+      "expected_pages": [
+        14,
+        77
+      ],
+      "reference_answer": "In Codex, FuturesOrdered processes tool invocations for ordered parallel execution through a dedicated ToolCallRuntime.",
+      "dense_top3_pages": [
+        51,
+        13,
+        61
+      ],
+      "hybrid_top3_pages": [
+        17,
+        51,
+        14
+      ],
+      "dense_hit_at_3": false,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": false,
+      "hybrid_top1_hit": false,
+      "hybrid_k5_pages": [
+        17,
+        51,
+        14,
+        13,
+        61
+      ],
+      "answer": "FuturesOrdered is a concurrency helper used by Codex to run tool calls in parallel while keeping the results in the order they were issued. In the Codex loop, tool invocations are processed through FuturesOrdered so that multiple tool futures can execute concurrently, but the observations are collected back in the same sequence as the original tool calls. (See the Codex entry in the table on page 17 and the description on page 14.)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer's description of FuturesOrdered as enabling parallel tool execution while preserving order is directly supported by the retrieved context and matches the reference answer."
+    },
+    {
+      "id": "q09",
+      "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+      "namespace": "report-e81b5a4855adda8cc5e46db0",
+      "modality_target": "text",
+      "question": "What is SYSTEM_PROMPT_DYNAMIC_BOUNDARY?",
+      "expected_pages": [
+        21,
+        77
+      ],
+      "reference_answer": "A marker in Claude Code's prompt assembly separating the static cached prefix (Blake2b-hashed) from the dynamic per-turn suffix.",
+      "dense_top3_pages": [
+        21,
+        77,
+        20
+      ],
+      "hybrid_top3_pages": [
+        21,
+        20,
+        77
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        21,
+        20,
+        77,
+        77,
+        20
+      ],
+      "answer": "**SYSTEM_PROMPT_DYNAMIC_BOUNDARY** is a marker used in Claude Code’s prompt assembly to separate the prompt into two parts:  \n\n- **Static sections** (identity, system rules, task guidance, tool patterns, tone) that are cached once and reused across turns.  \n- **Dynamic sections** (session guidance, memory, environment, MCP instructions, language, scratchpad) that are recomputed each turn.\n\nThis boundary allows the system to cache the large static prefix while only regenerating the smaller dynamic suffix, reducing prompt‑cache invalidation. (See page 21.)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "Model answer correctly describes SYSTEM_PROMPT_DYNAMIC_BOUNDARY as the marker separating static cached sections from dynamic per-turn sections, matching the retrieved context and reference answer."
+    },
+    {
+      "id": "q10",
+      "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+      "namespace": "report-e81b5a4855adda8cc5e46db0",
+      "modality_target": "text",
+      "question": "What is getDeferredToolsCacheKey()?",
+      "expected_pages": [
+        28
+      ],
+      "reference_answer": "A function used to cache Claude Code's deferred tool set, invalidated when the tool set changes.",
+      "dense_top3_pages": [
+        28,
+        55,
+        55
+      ],
+      "hybrid_top3_pages": [
+        28,
+        55,
+        55
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        28,
+        55,
+        55,
+        77,
+        34
+      ],
+      "answer": "`getDeferredToolsCacheKey()` is a helper that produces a cache key for the set of **deferred tools**.  \nThe deferred tool set (the tools that are not loaded initially) is cached under this key and the cache is invalidated whenever the set of deferred tools changes.  \n\n*Page 28*",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer accurately describes getDeferredToolsCacheKey() as a helper that produces a cache key for the deferred tool set, which is cached and invalidated when the set changes, matching the retrieved context and reference answer."
+    },
+    {
+      "id": "q11",
+      "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+      "namespace": "report-e81b5a4855adda8cc5e46db0",
+      "modality_target": "text",
+      "question": "What is summarize_all()?",
+      "expected_pages": [
+        32
+      ],
+      "reference_answer": "An LLM summarization call used in Aider's ChatSummary recursive halving algorithm to summarize the head of the message history.",
+      "dense_top3_pages": [
+        32,
+        69,
+        72
+      ],
+      "hybrid_top3_pages": [
+        32,
+        72,
+        53
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        32,
+        72,
+        53,
+        69,
+        15
+      ],
+      "answer": "**summarize_all()** is the LLM call used by Aider’s `ChatSummary` class to summarize the “head” portion of the message history (the older half of the conversation). It is invoked when the history exceeds the token limit, and its output is combined with the most recent 50 % of messages to keep the overall length within bounds. (Page 32)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "All statements in the model answer are directly supported by the retrieved context and align with the reference answer."
+    },
+    {
+      "id": "q12",
+      "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+      "namespace": "report-e81b5a4855adda8cc5e46db0",
+      "modality_target": "text",
+      "question": "What is renderedSystemPrompt?",
+      "expected_pages": [
+        21,
+        42
+      ],
+      "reference_answer": "The parent agent's rendered system prompt frozen at fork time and passed verbatim to child sub-agents to preserve prompt cache hits.",
+      "dense_top3_pages": [
+        21,
+        20,
+        15
+      ],
+      "hybrid_top3_pages": [
+        21,
+        42,
+        20
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        21,
+        42,
+        20,
+        15,
+        20
+      ],
+      "answer": "**renderedSystemPrompt** is the fully assembled system‑prompt string that an agent uses for a given turn.  \nIt is built by concatenating the static sections (identity, rules, etc.) with the dynamic sections (session guidance, memory, environment, etc.) and then cached (e.g., via a Blake2b hash). When a new sub‑agent is spawned, the parent’s *renderedSystemPrompt* is frozen at fork time and passed verbatim to the child, ensuring prompt‑cache hits across fork/resume boundaries and preventing cache invalidation from feature‑gate changes.  \n\n*See: page 21 (description of static/dynamic split) and page 42 (cache‑sharing detail).*",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "All statements about renderedSystemPrompt being the assembled static+dynamic system prompt, its caching via Blake2b, and being frozen and passed to child agents at fork time are directly supported by the retrieved context and match the reference answer."
+    },
+    {
+      "id": "q13",
+      "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+      "namespace": "report-e81b5a4855adda8cc5e46db0",
+      "modality_target": "text",
+      "question": "What happens on ContextTooLong?",
+      "expected_pages": [
+        69
+      ],
+      "reference_answer": "Mistral Vibe re-uses its compaction routine reactively on mid-turn ContextTooLong errors.",
+      "dense_top3_pages": [
+        69,
+        35,
+        60
+      ],
+      "hybrid_top3_pages": [
+        69,
+        35,
+        60
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        69,
+        35,
+        60,
+        59,
+        51
+      ],
+      "answer": "On a **ContextTooLong** error the systems in the study react by compacting or condensing the conversation so that the LLM can continue:\n\n* **Mistral Vibe** – When a mid‑turn `ContextTooLong` error occurs, it re‑injects the prior user messages into the compacted envelope and re‑runs the compaction routine.  \n* **OpenHands** – It routes overflow errors (including `ContextTooLong`) into a condensation routine that reduces the prompt size.\n\nThese behaviors are described on **page 69** of the report.",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "All statements about Mistral Vibe and OpenHands handling ContextTooLong are directly supported by the retrieved context, and the answer aligns with the reference."
+    },
+    {
+      "id": "q14",
+      "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+      "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+      "modality_target": "visual",
+      "question": "How many loop iterations are in the Python CPU-bound demo?",
+      "expected_pages": [
+        9
+      ],
+      "reference_answer": "100,000,000 (100 million) iterations.",
+      "dense_top3_pages": [
+        9,
+        11,
+        11
+      ],
+      "hybrid_top3_pages": [
+        9,
+        11,
+        25
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        9,
+        11,
+        25,
+        11,
+        9
+      ],
+      "answer": "The Python CPU‑bound demo runs **100,000,000** loop iterations (one hundred million).  \n*Source: Page 9.*",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model states the demo runs 100,000,000 iterations, which is directly confirmed by the retrieved context and matches the reference answer."
+    },
+    {
+      "id": "q15",
+      "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+      "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+      "modality_target": "visual",
+      "question": "What URL is used in the blocking API call?",
+      "expected_pages": [
+        10
+      ],
+      "reference_answer": "https://api.example.com/data",
+      "dense_top3_pages": [
+        10,
+        10,
+        30
+      ],
+      "hybrid_top3_pages": [
+        10,
+        10,
+        10
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        10,
+        10,
+        10,
+        14,
+        16
+      ],
+      "answer": "The blocking API call uses the URL `https://api.example.com/data` (see the code example on Page 10).",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer correctly provides the URL https://api.example.com/data, which is directly mentioned in the retrieved context, and adds no unsupported claims."
+    },
+    {
+      "id": "q16",
+      "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+      "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+      "modality_target": "visual",
+      "question": "When Task A waits, what happens to Task B in synchronous vs asynchronous mode?",
+      "expected_pages": [
+        16
+      ],
+      "reference_answer": "In synchronous execution Task B is BLOCKED until Task A finishes waiting; in asynchronous execution Task B starts executing during Task A's wait period.",
+      "dense_top3_pages": [
+        16,
+        15,
+        38
+      ],
+      "hybrid_top3_pages": [
+        16,
+        15,
+        38
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        16,
+        15,
+        38,
+        12,
+        56
+      ],
+      "answer": "In the report, the difference is explained in the visual diagrams:\n\n- **Synchronous mode** – Task B is **blocked** and cannot start until Task A finishes its waiting period. The system is idle during that wait time (see the “BLOCKED” icon on Task B in the left panel of the diagram on **Page 16** and the household analogy on **Page 12**).\n\n- **Asynchronous mode** – Task B can **start and run while Task A is waiting**. The diagram shows Task B’s execution bar beginning during Task A’s wait period (right panel of **Page 16** and the “Clean the Room” step in the analogy on **Page 12**).\n\nSo, when Task A waits, Task B is blocked in synchronous execution but proceeds concurrently in asynchronous execution.",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "Model answer accurately states that Task B is blocked in synchronous mode and runs during Task A's wait in asynchronous mode, all supported by the retrieved context."
+    },
+    {
+      "id": "q17",
+      "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+      "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+      "modality_target": "visual",
+      "question": "How do concurrency and parallelism differ in CPU cores and overhead?",
+      "expected_pages": [
+        20
+      ],
+      "reference_answer": "Concurrency runs on one core with lower overhead; Parallelism runs on multiple cores with higher overhead.",
+      "dense_top3_pages": [
+        21,
+        20,
+        19
+      ],
+      "hybrid_top3_pages": [
+        21,
+        20,
+        19
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": false,
+      "hybrid_top1_hit": false,
+      "hybrid_k5_pages": [
+        21,
+        20,
+        19,
+        19,
+        18
+      ],
+      "answer": "Concurrency runs on a single CPU core and incurs lower system overhead (context‑switching cost is modest). Parallelism, on the other hand, uses multiple CPU cores simultaneously and typically has higher overhead due to coordination and communication between cores.  \n(See the comparison table on Page 20.)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer correctly states that concurrency uses a single core with lower overhead and parallelism uses multiple cores with higher overhead, all supported by the retrieved context."
+    },
+    {
+      "id": "q18",
+      "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+      "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+      "modality_target": "visual",
+      "question": "What are the four repeating steps of the Python event loop?",
+      "expected_pages": [
+        25
+      ],
+      "reference_answer": "Check, Run, Wait, and Repeat.",
+      "dense_top3_pages": [
+        25,
+        26,
+        25
+      ],
+      "hybrid_top3_pages": [
+        25,
+        25,
+        26
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        25,
+        25,
+        26,
+        24,
+        48
+      ],
+      "answer": "The Python event loop follows a four‑step cycle:\n\n1. **Check** – look for new events or ready tasks.  \n2. **Run** – execute the ready task until it yields (e.g., waits for I/O).  \n3. **Wait** – pause for I/O operations or timers without blocking the program.  \n4. **Repeat** – continue the cycle indefinitely.  \n\n(See the diagram on page 25.)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer lists Check, Run, Wait, and Repeat, which matches the four steps described in the retrieved context and reference answer."
+    },
+    {
+      "id": "q19",
+      "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+      "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+      "modality_target": "text",
+      "question": "How long does task_a sleep?",
+      "expected_pages": [
+        38
+      ],
+      "reference_answer": "2 seconds (await asyncio.sleep(2)).",
+      "dense_top3_pages": [
+        38,
+        16,
+        44
+      ],
+      "hybrid_top3_pages": [
+        38,
+        45,
+        16
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        38,
+        45,
+        16,
+        15,
+        14
+      ],
+      "answer": "Task A sleeps for **2 seconds** (see the `await asyncio.sleep(2)` line on page 38).",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model correctly states that task_a sleeps for 2 seconds, directly supported by the code snippet in the retrieved context."
+    },
+    {
+      "id": "q20",
+      "source": "UI5_YAsh.pdf",
+      "namespace": "report-bc421688f21571f2d4a141c2",
+      "modality_target": "table",
+      "question": "What is ui5.yaml used for?",
+      "expected_pages": [
+        6
+      ],
+      "reference_answer": "UI5 project/tooling configuration.",
+      "dense_top3_pages": [
+        13,
+        2,
+        6
+      ],
+      "hybrid_top3_pages": [
+        2,
+        6,
+        13
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": false,
+      "hybrid_top1_hit": false,
+      "hybrid_k5_pages": [
+        2,
+        6,
+        13,
+        14,
+        45
+      ],
+      "answer": "ui5.yaml is used for configuring the UI5 project and its tooling. It defines settings such as build, deployment, and other tooling options for the SAPUI5 application. (Page 6)",
+      "judge_grounded": false,
+      "judge_correct": true,
+      "judge_unsupported_claims": [
+        "It defines settings such as build, deployment, and other tooling options for the SAPUI5 application."
+      ],
+      "judge_rationale": "The answer correctly states ui5.yaml configures the UI5 project/tooling, but the details about build and deployment settings are not mentioned in the retrieved context."
+    },
+    {
+      "id": "q21",
+      "source": "UI5_YAsh.pdf",
+      "namespace": "report-bc421688f21571f2d4a141c2",
+      "modality_target": "text",
+      "question": "Which binding mode stops updating after initial binding?",
+      "expected_pages": [
+        21
+      ],
+      "reference_answer": "One-Time binding.",
+      "dense_top3_pages": [
+        21,
+        20,
+        24
+      ],
+      "hybrid_top3_pages": [
+        21,
+        20,
+        22
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        21,
+        20,
+        22,
+        24,
+        30
+      ],
+      "answer": "The binding mode that stops updating after the initial binding is **One‑Time binding**【Page 21】.",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The retrieved table shows One-Time binding does not update after the initial binding, directly supporting the model's claim and matching the reference answer."
+    },
+    {
+      "id": "q22",
+      "source": "UI5_YAsh.pdf",
+      "namespace": "report-bc421688f21571f2d4a141c2",
+      "modality_target": "text",
+      "question": "How is a named model bound with myModelName>?",
+      "expected_pages": [
+        33
+      ],
+      "reference_answer": "Using binding paths prefixed with the model name, e.g., myModelName>/Products/0/ProductName or myModelName>/Products(0)/ProductName.",
+      "dense_top3_pages": [
+        33,
+        32,
+        24
+      ],
+      "hybrid_top3_pages": [
+        33,
+        48,
+        16
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        33,
+        48,
+        16,
+        24,
+        21
+      ],
+      "answer": "A named model is bound by prefixing the binding path with the model name followed by a “>”.  \nFor example, to bind the **ProductName** property of the current context to a named model called **myModelName**, you would use:\n\n```xml\n{myModelName>ProductName}\n```\n\nThis syntax tells the framework to look for the property `ProductName` in the model named `myModelName` relative to the current binding context.  \n(See the binding‑path examples on page 33 of the report.)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer correctly states that a named model is bound by prefixing the path with the model name and '>', which is directly supported by the retrieved context and aligns with the reference answer."
+    },
+    {
+      "id": "q23",
+      "source": "UI5_YAsh.pdf",
+      "namespace": "report-bc421688f21571f2d4a141c2",
+      "modality_target": "text",
+      "question": "What argument does navTo() take?",
+      "expected_pages": [
+        41
+      ],
+      "reference_answer": "The navTo() method takes a route as its argument.",
+      "dense_top3_pages": [
+        41,
+        46,
+        37
+      ],
+      "hybrid_top3_pages": [
+        41,
+        46,
+        11
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        41,
+        46,
+        11,
+        16,
+        37
+      ],
+      "answer": "The `navTo()` method takes a **route name** (a string) as its argument.  \nFor example, in the report it is called as:\n\n```javascript\nthis.getOwnerComponent().getRouter().navTo(\"employee\");\n```\n\n(See page 41 for the description of `navTo()` and page 46 for the example usage.)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The answer correctly states that navTo() takes a route (route name) as its argument and cites page 41 and page 46, which directly support this claim."
+    },
+    {
+      "id": "q24",
+      "source": "UI5_YAsh.pdf",
+      "namespace": "report-bc421688f21571f2d4a141c2",
+      "modality_target": "text",
+      "question": "What is sap.ui.xmlfragment?",
+      "expected_pages": [
+        53
+      ],
+      "reference_answer": "A method used to include XML fragments in views.",
+      "dense_top3_pages": [
+        53,
+        13,
+        14
+      ],
+      "hybrid_top3_pages": [
+        53,
+        13,
+        2
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": true,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        53,
+        13,
+        2,
+        59,
+        14
+      ],
+      "answer": "**sap.ui.xmlfragment** is a SAP UI5 method used to include a fragment that has been defined in an XML file into a view or controller.  \n- Fragments are reusable UI parts that you create in separate XML files.  \n- The `sap.ui.xmlfragment` method loads the XML fragment and returns the corresponding UI controls so they can be added to a parent container.  \n\nThis approach is one of the two ways to instantiate fragments in UI5 (the other being the modern `LoadFragment()` or `Fragment.load()` methods).  \n*(See page 53 of the report.)*",
+      "judge_grounded": false,
+      "judge_correct": true,
+      "judge_unsupported_claims": [
+        "into a view or controller (controller part unsupported)",
+        "Fragments are reusable UI parts that you create in separate XML files (reusability not stated)",
+        "loads the XML fragment and returns the corresponding UI controls so they can be added to a parent container (not mentioned)",
+        "sap.ui.xmlfragment is one of the two ways to instantiate fragments (not supported)"
+      ],
+      "judge_rationale": "Core answer matches reference, but several detailed claims are not directly supported by the retrieved context, so not fully grounded."
+    },
+    {
+      "id": "q25",
+      "source": "UI5_YAsh.pdf",
+      "namespace": "report-bc421688f21571f2d4a141c2",
+      "modality_target": "text",
+      "question": "What controls are in sap.ui.comp?",
+      "expected_pages": [
+        59
+      ],
+      "reference_answer": "Smart controls such as SmartTable and SmartFilterBar.",
+      "dense_top3_pages": [
+        13,
+        59,
+        2
+      ],
+      "hybrid_top3_pages": [
+        59,
+        2,
+        13
+      ],
+      "dense_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "dense_top1_hit": false,
+      "hybrid_top1_hit": true,
+      "hybrid_k5_pages": [
+        59,
+        2,
+        13,
+        7,
+        7
+      ],
+      "answer": "The **sap.ui.comp** library contains the Smart controls, specifically:\n\n- **SmartTable**  \n- **SmartFilterBar**  \n\n(See page 59 of the report.)",
+      "judge_grounded": true,
+      "judge_correct": true,
+      "judge_unsupported_claims": [],
+      "judge_rationale": "The model answer lists SmartTable and SmartFilterBar as the controls in sap.ui.comp, which is directly supported by the retrieved context and matches the reference answer."
+    }
+  ]
+}

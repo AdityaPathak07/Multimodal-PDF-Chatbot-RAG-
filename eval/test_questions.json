@@ -1,0 +1,227 @@
+[
+  {
+    "id": "q01",
+    "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+    "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+    "question": "What is the square-meter area and ISO certification of the Penang assembly plant?",
+    "expected_pages": [1],
+    "modality_target": "visual",
+    "reference_answer": "18,000 m² and ISO 9001 certified."
+  },
+  {
+    "id": "q02",
+    "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+    "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+    "question": "What were the lowest and highest quarterly revenue figures between Q1 2025 and Q4 2026?",
+    "expected_pages": [3],
+    "modality_target": "visual",
+    "reference_answer": "Lowest in Q1 2025 (~$22 million) and highest in Q4 2026 (~$37.5 million)."
+  },
+  {
+    "id": "q03",
+    "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+    "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+    "question": "Which region had the highest customer satisfaction score in 2026?",
+    "expected_pages": [4],
+    "modality_target": "table",
+    "reference_answer": "Asia Pacific achieved the highest customer satisfaction score at 4.8/5."
+  },
+  {
+    "id": "q04",
+    "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+    "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+    "question": "What was the 2026 shipment volume and selling price of CoreSense Mini?",
+    "expected_pages": [5],
+    "modality_target": "table",
+    "reference_answer": "31,500 units at an average selling price of $740."
+  },
+  {
+    "id": "q05",
+    "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+    "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+    "question": "What tests are required at the Quality Lab?",
+    "expected_pages": [6],
+    "modality_target": "visual",
+    "reference_answer": "Every production batch must pass thermal, network, and firmware tests at the Quality Lab in Singapore."
+  },
+  {
+    "id": "q06",
+    "namespace": "report-3fec5ddc9a4e75f7165a49e8",
+    "source": "NovaCore_Multimodal_Company_Report_2026.pdf",
+    "question": "What is the 2027 target for production scrap rate?",
+    "expected_pages": [8],
+    "modality_target": "table",
+    "reference_answer": "Below 2.5% (<2.5%)."
+  },
+  {
+    "id": "q07",
+    "namespace": "report-e81b5a4855adda8cc5e46db0",
+    "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+    "question": "Which closed-source Go coding CLI replaced Gemini CLI in May 2026?",
+    "expected_pages": [9],
+    "modality_target": "table",
+    "reference_answer": "Antigravity CLI by Google."
+  },
+  {
+    "id": "q08",
+    "namespace": "report-e81b5a4855adda8cc5e46db0",
+    "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+    "question": "What does FuturesOrdered do?",
+    "expected_pages": [14, 77],
+    "modality_target": "text",
+    "reference_answer": "In Codex, FuturesOrdered processes tool invocations for ordered parallel execution through a dedicated ToolCallRuntime."
+  },
+  {
+    "id": "q09",
+    "namespace": "report-e81b5a4855adda8cc5e46db0",
+    "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+    "question": "What is SYSTEM_PROMPT_DYNAMIC_BOUNDARY?",
+    "expected_pages": [21, 77],
+    "modality_target": "text",
+    "reference_answer": "A marker in Claude Code's prompt assembly separating the static cached prefix (Blake2b-hashed) from the dynamic per-turn suffix."
+  },
+  {
+    "id": "q10",
+    "namespace": "report-e81b5a4855adda8cc5e46db0",
+    "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+    "question": "What is getDeferredToolsCacheKey()?",
+    "expected_pages": [28],
+    "modality_target": "text",
+    "reference_answer": "A function used to cache Claude Code's deferred tool set, invalidated when the tool set changes."
+  },
+  {
+    "id": "q11",
+    "namespace": "report-e81b5a4855adda8cc5e46db0",
+    "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+    "question": "What is summarize_all()?",
+    "expected_pages": [32],
+    "modality_target": "text",
+    "reference_answer": "An LLM summarization call used in Aider's ChatSummary recursive halving algorithm to summarize the head of the message history."
+  },
+  {
+    "id": "q12",
+    "namespace": "report-e81b5a4855adda8cc5e46db0",
+    "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+    "question": "What is renderedSystemPrompt?",
+    "expected_pages": [21, 42],
+    "modality_target": "text",
+    "reference_answer": "The parent agent's rendered system prompt frozen at fork time and passed verbatim to child sub-agents to preserve prompt cache hits."
+  },
+  {
+    "id": "q13",
+    "namespace": "report-e81b5a4855adda8cc5e46db0",
+    "source": "Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",
+    "question": "What happens on ContextTooLong?",
+    "expected_pages": [69],
+    "modality_target": "text",
+    "reference_answer": "Mistral Vibe re-uses its compaction routine reactively on mid-turn ContextTooLong errors."
+  },
+  {
+    "id": "q14",
+    "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+    "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+    "question": "How many loop iterations are in the Python CPU-bound demo?",
+    "expected_pages": [9],
+    "modality_target": "visual",
+    "reference_answer": "100,000,000 (100 million) iterations."
+  },
+  {
+    "id": "q15",
+    "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+    "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+    "question": "What URL is used in the blocking API call?",
+    "expected_pages": [10],
+    "modality_target": "visual",
+    "reference_answer": "https://api.example.com/data"
+  },
+  {
+    "id": "q16",
+    "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+    "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+    "question": "When Task A waits, what happens to Task B in synchronous vs asynchronous mode?",
+    "expected_pages": [16],
+    "modality_target": "visual",
+    "reference_answer": "In synchronous execution Task B is BLOCKED until Task A finishes waiting; in asynchronous execution Task B starts executing during Task A's wait period."
+  },
+  {
+    "id": "q17",
+    "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+    "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+    "question": "How do concurrency and parallelism differ in CPU cores and overhead?",
+    "expected_pages": [20],
+    "modality_target": "visual",
+    "reference_answer": "Concurrency runs on one core with lower overhead; Parallelism runs on multiple cores with higher overhead."
+  },
+  {
+    "id": "q18",
+    "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+    "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+    "question": "What are the four repeating steps of the Python event loop?",
+    "expected_pages": [25],
+    "modality_target": "visual",
+    "reference_answer": "Check, Run, Wait, and Repeat."
+  },
+  {
+    "id": "q19",
+    "namespace": "report-f4dad4a85f72b9ebab4c94f9",
+    "source": "1789481555-1222-Module-14---Asynchronous-Systems.pdf",
+    "question": "How long does task_a sleep?",
+    "expected_pages": [38],
+    "modality_target": "text",
+    "reference_answer": "2 seconds (await asyncio.sleep(2))."
+  },
+  {
+    "id": "q20",
+    "namespace": "report-bc421688f21571f2d4a141c2",
+    "source": "UI5_YAsh.pdf",
+    "question": "What is ui5.yaml used for?",
+    "expected_pages": [6],
+    "modality_target": "table",
+    "reference_answer": "UI5 project/tooling configuration."
+  },
+  {
+    "id": "q21",
+    "namespace": "report-bc421688f21571f2d4a141c2",
+    "source": "UI5_YAsh.pdf",
+    "question": "Which binding mode stops updating after initial binding?",
+    "expected_pages": [21],
+    "modality_target": "text",
+    "reference_answer": "One-Time binding."
+  },
+  {
+    "id": "q22",
+    "namespace": "report-bc421688f21571f2d4a141c2",
+    "source": "UI5_YAsh.pdf",
+    "question": "How is a named model bound with myModelName>?",
+    "expected_pages": [33],
+    "modality_target": "text",
+    "reference_answer": "Using binding paths prefixed with the model name, e.g., myModelName>/Products/0/ProductName or myModelName>/Products(0)/ProductName."
+  },
+  {
+    "id": "q23",
+    "namespace": "report-bc421688f21571f2d4a141c2",
+    "source": "UI5_YAsh.pdf",
+    "question": "What argument does navTo() take?",
+    "expected_pages": [41],
+    "modality_target": "text",
+    "reference_answer": "The navTo() method takes a route as its argument."
+  },
+  {
+    "id": "q24",
+    "namespace": "report-bc421688f21571f2d4a141c2",
+    "source": "UI5_YAsh.pdf",
+    "question": "What is sap.ui.xmlfragment?",
+    "expected_pages": [53],
+    "modality_target": "text",
+    "reference_answer": "A method used to include XML fragments in views."
+  },
+  {
+    "id": "q25",
+    "namespace": "report-bc421688f21571f2d4a141c2",
+    "source": "UI5_YAsh.pdf",
+    "question": "What controls are in sap.ui.comp?",
+    "expected_pages": [59],
+    "modality_target": "text",
+    "reference_answer": "Smart controls such as SmartTable and SmartFilterBar."
+  }
+]

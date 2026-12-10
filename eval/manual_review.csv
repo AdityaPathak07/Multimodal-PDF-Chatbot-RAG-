@@ -1,0 +1,85 @@
+id,source,question,expected_pages,dense_top3_pages,hybrid_top3_pages,dense_hit_at_3,hybrid_hit_at_3,answer,judge_grounded,judge_correct,judge_rationale
+q01,NovaCore_Multimodal_Company_Report_2026.pdf,What is the square-meter area and ISO certification of the Penang assembly plant?,[1],"[1, 8, 6]","[1, 6, 8]",True,True,"The Penang Smart Assembly Facility covers **18,000 m²** and is **ISO 9001 certified**【Page 1】.",True,True,Both the area and ISO certification stated in the model answer are directly supported by the retrieved context and match the reference answer.
+q02,NovaCore_Multimodal_Company_Report_2026.pdf,What were the lowest and highest quarterly revenue figures between Q1 2025 and Q4 2026?,[3],"[3, 4, 4]","[3, 4, 3]",True,True,"The quarterly revenue trend chart (Page 3, visual) shows:
+
+- **Lowest quarterly revenue:** about **$22 million** in **Q1 2025**.  
+- **Highest quarterly revenue:** about **$37.5 million** in **Q4 2026**.",True,True,The model answer's figures and quarters match the values explicitly described in the retrieved context and reference answer.
+q03,NovaCore_Multimodal_Company_Report_2026.pdf,Which region had the highest customer satisfaction score in 2026?,[4],"[4, 2, 4]","[4, 4, 4]",True,True,"The region with the highest customer satisfaction score in 2026 was **Asia Pacific**, with a CSAT of **4.8/5** (see the table on page 4).",True,True,"The model correctly states Asia Pacific had the highest CSAT (4.8/5), which is directly supported by the table and text in the retrieved context."
+q04,NovaCore_Multimodal_Company_Report_2026.pdf,What was the 2026 shipment volume and selling price of CoreSense Mini?,[5],"[5, 5, 3]","[5, 5, 3]",True,True,"The 2026 shipment volume for CoreSense Mini was **31,500 units**, and its average selling price was **$740** (see the product table on Page 5).",True,True,"Model answer correctly states the shipment volume (31,500 units) and selling price ($740) for CoreSense Mini, directly supported by the product table in the retrieved context."
+q05,NovaCore_Multimodal_Company_Report_2026.pdf,What tests are required at the Quality Lab?,[6],"[7, 6, 9]","[6, 6, 9]",True,True,"The Quality Lab in Singapore requires that every production batch pass **thermal, network, and firmware tests** before the goods are exported. (Page 6)",True,True,"Model answer restates the thermal, network, and firmware tests required at the Quality Lab, all directly supported by the retrieved context."
+q06,NovaCore_Multimodal_Company_Report_2026.pdf,What is the 2027 target for production scrap rate?,[8],"[8, 2, 8]","[8, 8, 2]",True,True,The 2027 target for production scrap rate is **< 2.5 %** (see the sustainability metrics table on Page 8).,True,True,"The model answer states the 2027 target is < 2.5 %, which is directly supported by the table on Page 8 and matches the reference answer."
+q07,"Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",Which closed-source Go coding CLI replaced Gemini CLI in May 2026?,[9],"[9, 9, 8]","[9, 9, 8]",True,True,The closed‑source Go coding CLI that replaced Gemini CLI in May 2026 is **Antigravity CLI**【Page 9】.,True,True,"The retrieved context explicitly states Antigravity CLI was announced in May 2026 as Gemini CLI's successor and is a closed‑source Go binary, matching the model answer."
+q08,"Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",What does FuturesOrdered do?,"[14, 77]","[51, 13, 61]","[17, 51, 14]",False,True,"FuturesOrdered is a concurrency helper used by Codex to run tool calls in parallel while keeping the results in the order they were issued. In the Codex loop, tool invocations are processed through FuturesOrdered so that multiple tool futures can execute concurrently, but the observations are collected back in the same sequence as the original tool calls. (See the Codex entry in the table on page 17 and the description on page 14.)",True,True,The model answer's description of FuturesOrdered as enabling parallel tool execution while preserving order is directly supported by the retrieved context and matches the reference answer.
+q09,"Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",What is SYSTEM_PROMPT_DYNAMIC_BOUNDARY?,"[21, 77]","[21, 77, 20]","[21, 20, 77]",True,True,"**SYSTEM_PROMPT_DYNAMIC_BOUNDARY** is a marker used in Claude Code’s prompt assembly to separate the prompt into two parts:  
+
+- **Static sections** (identity, system rules, task guidance, tool patterns, tone) that are cached once and reused across turns.  
+- **Dynamic sections** (session guidance, memory, environment, MCP instructions, language, scratchpad) that are recomputed each turn.
+
+This boundary allows the system to cache the large static prefix while only regenerating the smaller dynamic suffix, reducing prompt‑cache invalidation. (See page 21.)",True,True,"Model answer correctly describes SYSTEM_PROMPT_DYNAMIC_BOUNDARY as the marker separating static cached sections from dynamic per-turn sections, matching the retrieved context and reference answer."
+q10,"Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",What is getDeferredToolsCacheKey()?,[28],"[28, 55, 55]","[28, 55, 55]",True,True,"`getDeferredToolsCacheKey()` is a helper that produces a cache key for the set of **deferred tools**.  
+The deferred tool set (the tools that are not loaded initially) is cached under this key and the cache is invalidated whenever the set of deferred tools changes.  
+
+*Page 28*",True,True,"The model answer accurately describes getDeferredToolsCacheKey() as a helper that produces a cache key for the deferred tool set, which is cached and invalidated when the set changes, matching the retrieved context and reference answer."
+q11,"Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",What is summarize_all()?,[32],"[32, 69, 72]","[32, 72, 53]",True,True,"**summarize_all()** is the LLM call used by Aider’s `ChatSummary` class to summarize the “head” portion of the message history (the older half of the conversation). It is invoked when the history exceeds the token limit, and its output is combined with the most recent 50 % of messages to keep the overall length within bounds. (Page 32)",True,True,All statements in the model answer are directly supported by the retrieved context and align with the reference answer.
+q12,"Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",What is renderedSystemPrompt?,"[21, 42]","[21, 20, 15]","[21, 42, 20]",True,True,"**renderedSystemPrompt** is the fully assembled system‑prompt string that an agent uses for a given turn.  
+It is built by concatenating the static sections (identity, rules, etc.) with the dynamic sections (session guidance, memory, environment, etc.) and then cached (e.g., via a Blake2b hash). When a new sub‑agent is spawned, the parent’s *renderedSystemPrompt* is frozen at fork time and passed verbatim to the child, ensuring prompt‑cache hits across fork/resume boundaries and preventing cache invalidation from feature‑gate changes.  
+
+*See: page 21 (description of static/dynamic split) and page 42 (cache‑sharing detail).*",True,True,"All statements about renderedSystemPrompt being the assembled static+dynamic system prompt, its caching via Blake2b, and being frozen and passed to child agents at fork time are directly supported by the retrieved context and match the reference answer."
+q13,"Harness Engineering - Anatomy, Architecture, and Evolution of Coding Agents.pdf",What happens on ContextTooLong?,[69],"[69, 35, 60]","[69, 35, 60]",True,True,"On a **ContextTooLong** error the systems in the study react by compacting or condensing the conversation so that the LLM can continue:
+
+* **Mistral Vibe** – When a mid‑turn `ContextTooLong` error occurs, it re‑injects the prior user messages into the compacted envelope and re‑runs the compaction routine.  
+* **OpenHands** – It routes overflow errors (including `ContextTooLong`) into a condensation routine that reduces the prompt size.
+
+These behaviors are described on **page 69** of the report.",True,True,"All statements about Mistral Vibe and OpenHands handling ContextTooLong are directly supported by the retrieved context, and the answer aligns with the reference."
+q14,1789481555-1222-Module-14---Asynchronous-Systems.pdf,How many loop iterations are in the Python CPU-bound demo?,[9],"[9, 11, 11]","[9, 11, 25]",True,True,"The Python CPU‑bound demo runs **100,000,000** loop iterations (one hundred million).  
+*Source: Page 9.*",True,True,"The model states the demo runs 100,000,000 iterations, which is directly confirmed by the retrieved context and matches the reference answer."
+q15,1789481555-1222-Module-14---Asynchronous-Systems.pdf,What URL is used in the blocking API call?,[10],"[10, 10, 30]","[10, 10, 10]",True,True,The blocking API call uses the URL `https://api.example.com/data` (see the code example on Page 10).,True,True,"The model answer correctly provides the URL https://api.example.com/data, which is directly mentioned in the retrieved context, and adds no unsupported claims."
+q16,1789481555-1222-Module-14---Asynchronous-Systems.pdf,"When Task A waits, what happens to Task B in synchronous vs asynchronous mode?",[16],"[16, 15, 38]","[16, 15, 38]",True,True,"In the report, the difference is explained in the visual diagrams:
+
+- **Synchronous mode** – Task B is **blocked** and cannot start until Task A finishes its waiting period. The system is idle during that wait time (see the “BLOCKED” icon on Task B in the left panel of the diagram on **Page 16** and the household analogy on **Page 12**).
+
+- **Asynchronous mode** – Task B can **start and run while Task A is waiting**. The diagram shows Task B’s execution bar beginning during Task A’s wait period (right panel of **Page 16** and the “Clean the Room” step in the analogy on **Page 12**).
+
+So, when Task A waits, Task B is blocked in synchronous execution but proceeds concurrently in asynchronous execution.",True,True,"Model answer accurately states that Task B is blocked in synchronous mode and runs during Task A's wait in asynchronous mode, all supported by the retrieved context."
+q17,1789481555-1222-Module-14---Asynchronous-Systems.pdf,How do concurrency and parallelism differ in CPU cores and overhead?,[20],"[21, 20, 19]","[21, 20, 19]",True,True,"Concurrency runs on a single CPU core and incurs lower system overhead (context‑switching cost is modest). Parallelism, on the other hand, uses multiple CPU cores simultaneously and typically has higher overhead due to coordination and communication between cores.  
+(See the comparison table on Page 20.)",True,True,"The model answer correctly states that concurrency uses a single core with lower overhead and parallelism uses multiple cores with higher overhead, all supported by the retrieved context."
+q18,1789481555-1222-Module-14---Asynchronous-Systems.pdf,What are the four repeating steps of the Python event loop?,[25],"[25, 26, 25]","[25, 25, 26]",True,True,"The Python event loop follows a four‑step cycle:
+
+1. **Check** – look for new events or ready tasks.  
+2. **Run** – execute the ready task until it yields (e.g., waits for I/O).  
+3. **Wait** – pause for I/O operations or timers without blocking the program.  
+4. **Repeat** – continue the cycle indefinitely.  
+
+(See the diagram on page 25.)",True,True,"The model answer lists Check, Run, Wait, and Repeat, which matches the four steps described in the retrieved context and reference answer."
+q19,1789481555-1222-Module-14---Asynchronous-Systems.pdf,How long does task_a sleep?,[38],"[38, 16, 44]","[38, 45, 16]",True,True,Task A sleeps for **2 seconds** (see the `await asyncio.sleep(2)` line on page 38).,True,True,"The model correctly states that task_a sleeps for 2 seconds, directly supported by the code snippet in the retrieved context."
+q20,UI5_YAsh.pdf,What is ui5.yaml used for?,[6],"[13, 2, 6]","[2, 6, 13]",True,True,"ui5.yaml is used for configuring the UI5 project and its tooling. It defines settings such as build, deployment, and other tooling options for the SAPUI5 application. (Page 6)",False,True,"The answer correctly states ui5.yaml configures the UI5 project/tooling, but the details about build and deployment settings are not mentioned in the retrieved context."
+q21,UI5_YAsh.pdf,Which binding mode stops updating after initial binding?,[21],"[21, 20, 24]","[21, 20, 22]",True,True,The binding mode that stops updating after the initial binding is **One‑Time binding**【Page 21】.,True,True,"The retrieved table shows One-Time binding does not update after the initial binding, directly supporting the model's claim and matching the reference answer."
+q22,UI5_YAsh.pdf,How is a named model bound with myModelName>?,[33],"[33, 32, 24]","[33, 48, 16]",True,True,"A named model is bound by prefixing the binding path with the model name followed by a “>”.  
+For example, to bind the **ProductName** property of the current context to a named model called **myModelName**, you would use:
+
+```xml
+{myModelName>ProductName}
+```
+
+This syntax tells the framework to look for the property `ProductName` in the model named `myModelName` relative to the current binding context.  
+(See the binding‑path examples on page 33 of the report.)",True,True,"The model answer correctly states that a named model is bound by prefixing the path with the model name and '>', which is directly supported by the retrieved context and aligns with the reference answer."
+q23,UI5_YAsh.pdf,What argument does navTo() take?,[41],"[41, 46, 37]","[41, 46, 11]",True,True,"The `navTo()` method takes a **route name** (a string) as its argument.  
+For example, in the report it is called as:
+
+```javascript
+this.getOwnerComponent().getRouter().navTo(""employee"");
+```
+
+(See page 41 for the description of `navTo()` and page 46 for the example usage.)",True,True,"The answer correctly states that navTo() takes a route (route name) as its argument and cites page 41 and page 46, which directly support this claim."
+q24,UI5_YAsh.pdf,What is sap.ui.xmlfragment?,[53],"[53, 13, 14]","[53, 13, 2]",True,True,"**sap.ui.xmlfragment** is a SAP UI5 method used to include a fragment that has been defined in an XML file into a view or controller.  
+- Fragments are reusable UI parts that you create in separate XML files.  
+- The `sap.ui.xmlfragment` method loads the XML fragment and returns the corresponding UI controls so they can be added to a parent container.  
+
+This approach is one of the two ways to instantiate fragments in UI5 (the other being the modern `LoadFragment()` or `Fragment.load()` methods).  
+*(See page 53 of the report.)*",False,True,"Core answer matches reference, but several detailed claims are not directly supported by the retrieved context, so not fully grounded."
+q25,UI5_YAsh.pdf,What controls are in sap.ui.comp?,[59],"[13, 59, 2]","[59, 2, 13]",True,True,"The **sap.ui.comp** library contains the Smart controls, specifically:
+
+- **SmartTable**  
+- **SmartFilterBar**  
+
+(See page 59 of the report.)",True,True,"The model answer lists SmartTable and SmartFilterBar as the controls in sap.ui.comp, which is directly supported by the retrieved context and matches the reference answer."

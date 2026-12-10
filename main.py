@@ -22,6 +22,9 @@ from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_pinecone import PineconeVectorStore
 
+from rag_utils import RAG_PROMPT_TEMPLATE, format_context
+from retriever import retrieve_hybrid, save_namespace_chunks
+
 load_dotenv()
 
 
@@ -179,28 +182,15 @@ def process_pdf(pdf_bytes, file_name):
         bar = st.progress(0.0, text="Processing PDF...")
         docs = extract_documents(pdf_bytes, file_name, IMAGE_ROOT / file_id, bar)
         bar.progress(1.0, text="Indexing...")
-        get_vectorstore(namespace).add_documents(docs)
+        ids = get_vectorstore(namespace).add_documents(docs)
+        save_namespace_chunks(namespace, docs, ids=ids)
         bar.empty()
 
     return namespace
 
 
 # ---------------------------------------------------------------- RAG
-rag_prompt = ChatPromptTemplate.from_template("""
-You are a helpful assistant answering questions about the uploaded PDF report.
-Use ONLY the retrieved context below.
-If the answer is not available in the context, say:
-"I could not find that information in the report."
-Mention page numbers when possible.
-
-CONTEXT:
-{context}
-
-QUESTION:
-{question}
-
-ANSWER:
-""")
+rag_prompt = ChatPromptTemplate.from_template(RAG_PROMPT_TEMPLATE)
 text_rag_chain = rag_prompt | text_llm | StrOutputParser()
 
 router_prompt = ChatPromptTemplate.from_template("""
@@ -222,13 +212,6 @@ answer questions about the user's uploaded PDF, including its text, tables and c
 Message: {question}
 Reply:""")
 chat_chain = chat_prompt | text_llm | StrOutputParser()
-
-
-def format_context(docs):
-    return "\n\n".join(
-        f"[Page {d.metadata.get('page')} | {d.metadata.get('modality', '').upper()}]\n{d.page_content}"
-        for d in docs
-    )
 
 
 def answer_with_vision(question, context, image_paths):
@@ -269,8 +252,7 @@ def ask_rag(question, namespace):
     if label.startswith("CHAT"):
         return chat_chain.invoke({"question": question}).strip(), []
 
-    retriever = get_vectorstore(namespace).as_retriever(search_kwargs={"k": 5})
-    docs = retriever.invoke(question)
+    docs = retrieve_hybrid(index, embeddings, namespace, question, k=5)
     context = format_context(docs)
 
     image_paths = [

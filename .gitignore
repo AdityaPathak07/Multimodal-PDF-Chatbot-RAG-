@@ -6,14 +6,16 @@
 # Generated data
 extracted_images/
 novacore_extracted_images/
+chunk_cache/
 uploaded_document.pdf
 
 # Python
 __pycache__/
 *.pyc
+.pytest_cache/
 venv/
 .venv/
-.venv-py312
+.venv-py312/
 
 # OS / editor
 .DS_Store
